@@ -1,7 +1,13 @@
 import React from 'react';
+import C_Input from './C_Input';
 
 function Home() {
-  return <h2>Home</h2>
+    return (
+        <div>
+            <h2>Home</h2>
+            <C_Input />
+        </div>
+    );
 }
 
 export default Home;
