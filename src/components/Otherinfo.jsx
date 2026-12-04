@@ -3,7 +3,7 @@ import React from 'react';
 import { Button } from 'react-bootstrap';
 import { useNavigate } from 'react-router';
 
-function OtherInfo() {
+function FrequentlyAsked() {
   const navigate = useNavigate();
 
   const handleClick = () => {
@@ -12,10 +12,10 @@ function OtherInfo() {
 
   return (
     <div>
-      <h2>Other Info!</h2>
+      <h2>Frequently Asked Questions</h2>
       <Button onClick={handleClick}>Back to Home</Button>
     </div>
   );
 }
 
-export default OtherInfo;
+export default FrequentlyAsked;
