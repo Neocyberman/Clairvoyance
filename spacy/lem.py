@@ -1,24 +1,23 @@
 import spacy
 import json
-from flask import Flask, jsonify, request
+from flask import Flask, request, jsonify
 from flask_cors import CORS, cross_origin
 
 app = Flask(__name__)
-cors = CORS(app) 
+CORS(app)
 app.config['CORS_HEADERS'] = 'Content-Type'
 
+nlp = spacy.load("en_core_web_sm")
 
 
-@app.route("/", methods = ["POST"])
+# Teammate's Lemma_B endpoint
+@app.route("/", methods=["POST"])
 @cross_origin()
-def lemmatize():
+def process_lyrics():
     rawlyric = json.loads(request.data, strict=False)
 
-#Note for later, insert code here to verify header/data type and key value pairs
     print(type(rawlyric))
     print(rawlyric.items())
-    
-    nlp = spacy.load("en_core_web_sm")
 
     doc = nlp(rawlyric["content"])
 
@@ -26,8 +25,28 @@ def lemmatize():
     for token in doc:
         if token.pos_ == 'VERB' or token.pos_ == 'NOUN':
             output.add(token.text)
-    #print(output)
+
     return jsonify(list(sorted(output))), 200
-    #return rawlyric
-if __name__== '__main__':
-    lemmatize()
+
+
+# Our lyrics lemmatization endpoint
+@app.route("/lemmatize", methods=["POST"])
+def lemmatize():
+    data = request.get_json()
+
+    if not data or not data.get("text"):
+        return jsonify({"error": "Text is required"}), 400
+
+    doc = nlp(data["text"])
+
+    words = [
+        token.lemma_.lower()
+        for token in doc
+        if token.is_alpha and not token.is_stop
+    ]
+
+    return jsonify({"words": words})
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=5000, debug=True)

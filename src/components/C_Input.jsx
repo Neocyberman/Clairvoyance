@@ -1,7 +1,8 @@
+
 import { useState } from "react";
 import LemmaB from "./Lemma_B";
 
-export default function C_Input() {
+export default function C_Input({ onLyricsFound }) {
     const [artist, setArtist] = useState("");
     const [song, setSong] = useState("");
     const [lyrics, setLyrics] = useState("");
@@ -28,7 +29,18 @@ export default function C_Input() {
 
             const data = await response.json();
 
-            setLyrics(data.plainLyrics || data.syncedLyrics || "No lyrics available.");
+            const foundLyrics = data.plainLyrics || data.syncedLyrics;
+
+            if (!foundLyrics) {
+                throw new Error("No lyrics available.");
+            }
+
+            setLyrics(foundLyrics);
+
+            if (onLyricsFound) {
+                onLyricsFound(foundLyrics);
+            }
+
         } catch (err) {
             setLyrics("");
             setError(err.message);
