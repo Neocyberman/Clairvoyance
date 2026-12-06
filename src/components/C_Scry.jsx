@@ -25,7 +25,7 @@ export default function C_Scry({ words = [], onCardsLoaded }) {
 
             try {
                 const query = searchWords
-                    .map(word => `name:${word.trim()}`)
+                    .map(word => `art:${word.trim()}`)
                     .join(" OR ");
 
                 const url = `https://api.scryfall.com/cards/search?q=${encodeURIComponent(query)}`;

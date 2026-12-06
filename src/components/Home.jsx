@@ -4,16 +4,16 @@ import C_Input from './C_Input';
 import C_Scry from './C_Scry';
 
 function Home() {
-    const [words, setWords] = useState([]);
+ const [words, setWords] = useState([]);
 
     async function handleLyricsFound(lyrics) {
         try {
-            const response = await fetch("http://127.0.0.1:5000/lemmatize", {
+            const response = await fetch("http://127.0.0.1:5000/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ text: lyrics })
+                body: JSON.stringify({ content: lyrics })
             });
 
             if (!response.ok) {
@@ -37,5 +37,4 @@ function Home() {
         </div>
     );
 }
-
 export default Home;
