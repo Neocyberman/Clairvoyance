@@ -1,4 +1,5 @@
 import { useState } from "react";
+import LemmaB from "./Lemma_B";
 
 export default function C_Input() {
     const [artist, setArtist] = useState("");
@@ -14,7 +15,7 @@ export default function C_Input() {
 
         setError("");
         setLyrics("Loading...");
->>>>>>> 701a6b26a6449b556226ab22756863f885965f60
+
 
         try {
             const url = `https://lrclib.net/api/get?artist_name=${encodeURIComponent(artist)}&track_name=${encodeURIComponent(song)}`;
@@ -61,6 +62,7 @@ export default function C_Input() {
             <pre style={{ whiteSpace: "pre-wrap" }}>
                 {lyrics}
             </pre>
+            <LemmaB song={lyrics}/>
         </div>
     );
 }

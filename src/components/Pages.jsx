@@ -14,7 +14,7 @@ function Router_Example() {
         <Route path="/" element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="about-us" element={<AboutUs />} />
-          <Route path="other-info" element={<OtherInfo />} />
+          <Route path="faq" element={<OtherInfo />} />
           <Route path="*" element={<Home />} />
         </Route>
       </Routes>
