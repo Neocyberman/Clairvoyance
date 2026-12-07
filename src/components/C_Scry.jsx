@@ -77,7 +77,7 @@ export default function C_Scry({ words = [], onCardsLoaded }) {
                 gap: "20px",
                 padding: "20px"
             }}>
-                {cards.map(card => (
+                {cards.slice(0, 10).map(card => (
                     <div key={card.id}>
                         {card.image && (
                             <img
