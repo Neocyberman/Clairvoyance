@@ -5,7 +5,7 @@ function AboutUs() {
   
   <h2>About Clairvoyance</h2>
   
-  <p>TODO this is the segment of the webpage which describes our aims, list our names, describes the project from our perspective
+  <p>In the current gaming landscape, players are often users of responsive web tools which can be used to help deck construction. A significant part of this process is actually not too terribly dissimilar from database access and management. Our project seeks to apply existing frameworks in order to achieve these ends.
   </p>
   
   

@@ -74,7 +74,7 @@ export default function C_Input({ onLyricsFound }) {
             <pre style={{ whiteSpace: "pre-wrap" }}>
                 {lyrics}
             </pre>
-            <LemmaB song={lyrics}/>
+            
         </div>
     );
 }
