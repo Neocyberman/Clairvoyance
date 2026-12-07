@@ -21,9 +21,10 @@ function Home() {
             }
 
             const data = await response.json();
-            setWords(data.words || []);
+            console.log(data);
+            setWords(data || []);
 
-            console.log("Lemmatized words:", data.words);
+            console.log("Lemmatized words:", data);
         } catch (error) {
             console.error("Lemmatization error:", error);
         }
